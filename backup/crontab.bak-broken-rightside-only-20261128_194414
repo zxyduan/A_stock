@@ -1,0 +1,5 @@
+# >>> instock-right-side-daily >>>
+# 右侧买卖日报：工作日18:00 准时启动，等主链就绪后回填+飞书自动发送（2026-11-28 授权）。
+# 回滚：删除本块；紧急停用 RIGHT_SIDE_ENABLED=off。日志 monitor/logs/right-side/ 与 right_side_cron.log。
+0 18 * * 1-5 HOME=/root PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin /data/instock/ops/bin/run_right_side_cron.sh >> /data/instock/ops/monitor/logs/right-side/cron-launch.log 2>&1
+# <<< instock-right-side-daily <<<

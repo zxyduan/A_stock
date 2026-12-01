@@ -1,0 +1,5 @@
+#!/bin/sh
+# 2026-11-28 固化：停用旧 InStock 月度清缓存作业（rm -rf cache/hist）。
+# 新链路使用宿主机 cron + MariaDB/Tushare 作业，不依赖容器内 run-parts。
+echo "[disabled] legacy monthly job is disabled; use host Tushare pipeline."
+exit 0

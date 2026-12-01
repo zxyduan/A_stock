@@ -2,11 +2,22 @@
 mariadb/data/
 backup/*.sql.gz
 backup/*.log
-app/cache/
 app/log/
+
+# app/cache 作业区：仅代码与配置入库（.py/.sh/.sql/.json/.md/requirements.txt），凭据/数据/产物不入库
+app/cache/hist/
+app/cache/**/work/
+app/cache/**/tushare_token.txt
+app/cache/**/*.csv
+app/cache/**/*.txt
+!app/cache/**/requirements.txt
+app/cache/**/*.bak.*
+app/cache/**/*.new_*
+app/cache/**/*_last_sync
 
 # 日志与 Python 缓存
 *.log
+*.log.*
 *.exit
 __pycache__/
 *.pyc

@@ -1,0 +1,8 @@
+action	src	dst	sha256	time
+mv	/data/instock/docker-compose.yml.bak-20261128-083422	/data/instock/backup/conf-history/docker-compose.yml.bak-20261128-083422	fcd2dfe70a5b92c40d214317cceed3d475bdb165087e19a89db8a9e9737ed3cb	2026-11-30 10:34:33
+mv	/data/instock/docker-compose.yml.bak-before-monthly-083524	/data/instock/backup/conf-history/docker-compose.yml.bak-before-monthly-083524	fcd2dfe70a5b92c40d214317cceed3d475bdb165087e19a89db8a9e9737ed3cb	2026-11-30 10:34:33
+cp	/data/instock/docker-compose.yml	/data/instock/backup/conf-history/docker-compose.yml.active.20261130	5727ba534f93018858c6d02b516081d7a843d3fe89a83bf92a46572548a7d064	2026-11-30 10:34:33
+mv	/data/instock/core_pool.tsv	/data/instock/archive/core_pool.tsv.20261130	dca485d320fdeb3aa385098714f0be0b561e72aa5934ce1d413c1329808b574a	2026-11-30 10:34:33
+cp	/root/cleanup_20261130/ddl_candidate_drop_20261130.sql	/data/instock/ops/cleanup/20261130/ddl_candidate_drop_20261130.sql	4b0f8d788af7082e7c2646ecaa78cfcff04432542587c6ad2c2e0d5b9e5e8b71	2026-11-30 10:34:33
+cp	/root/cleanup_20261130/21_drop_candidate_tables.sh	/data/instock/ops/cleanup/20261130/21_drop_candidate_tables.sh	ac089491d4506729660a0d7375c34c5f8b8e496bda324e0ee1c77738c3c6a344	2026-11-30 10:34:33
+cp	/root/cleanup_20261130/22_postclose_verify.sh	/data/instock/ops/cleanup/20261130/22_postclose_verify.sh	6d86ca1bd412898ec50691d4d3df2e0c1ef339ad679ff9ae1f18a75423268d74	2026-11-30 10:34:33

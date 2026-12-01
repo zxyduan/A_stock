@@ -1,0 +1,32 @@
+# 运行时数据（绝不入库）
+mariadb/data/
+backup/*.sql.gz
+backup/*.log
+app/cache/
+app/log/
+
+# 日志与 Python 缓存
+*.log
+*.exit
+__pycache__/
+*.pyc
+*.pyo
+
+# 凭据类文件（手工维护，禁止入库）
+eastmoney_cookie.txt
+proxy.txt
+
+# 上游源码只读快照 / 构建上下文（磁盘保留用于镜像重建，不占 Git）
+build/stock/
+src/
+
+# Dockerfile 中间产物与一次性脚本归档目录（留痕但不入库）
+build/Dockerfile.new
+build/Dockerfile.bak-orig
+.archive-oneoff/
+
+# 临时文件
+*.tmp
+*.tar.gz
+*.tgz
+*.zip

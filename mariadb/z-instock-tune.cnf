@@ -1,0 +1,13 @@
+# InStock MariaDB 性能调优（长期生效）
+# 由本次 Tushare 全量重算任务写入，宿主源文件：/data/instock/mariadb/z-instock-tune.cnf
+# 2026-11-24 回补与校验结束：flush_log_at_trx_commit 已由临时值 2 改回安全值 1。
+[mysqld]
+innodb_buffer_pool_size=2G
+innodb_io_capacity=1500
+innodb_flush_log_at_trx_commit=1
+
+# 2026-11-27 P2：慢查询观测；运行期可动态开启，容器重建后由本配置保持。
+slow_query_log=1
+long_query_time=2
+log_output=FILE
+slow_query_log_file=/var/lib/mysql/slow.log

@@ -1,0 +1,5 @@
+#!/bin/sh
+# 2026-11-27 P2 固化：停用旧 InStock 工作日盘后作业。
+# A 股盘后链路使用宿主机 cron：/data/instock/ops/bin/run_daily_cron.sh。
+echo "[disabled] legacy workdayly job is disabled; use host Tushare pipeline."
+exit 0

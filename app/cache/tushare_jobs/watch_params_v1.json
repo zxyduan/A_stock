@@ -1,0 +1,72 @@
+{
+  "version": "v1_20261130",
+  "updated": "2026-11-30",
+  "thresholds": {
+    "near_pct": 3.0,
+    "touch_band_pct": 1.0,
+    "break_pct": -2.0,
+    "break_volume_ratio": 1.5,
+    "volume_ma_window": 20,
+    "reclaim_window_td": 3,
+    "near_cooldown_td": 5
+  },
+  "support": {
+    "primary_types": ["override", "w_ma60", "low_120"],
+    "candidate_types": ["w_ma20", "w_ma60", "d_ma60", "d_ma120", "d_ma250", "low_20", "low_60", "low_120", "boll_lower"],
+    "daily_ma_windows": [60, 120, 250],
+    "weekly_ma_windows": [20, 60],
+    "low_windows": [20, 60, 120],
+    "boll_window": 20,
+    "boll_std": 2.0,
+    "pick_nearest_n": 3
+  },
+  "backfill_trading_days": 250,
+  "dividend": {
+    "enabled": true,
+    "lookback_years": 3,
+    "estimate": true,
+    "smart_stale_days": 7,
+    "pending_procs": ["预案", "股东大会通过", "预披露"],
+    "note": "PIT：仅用 ann_date<=信号日 的公告；已排期只采信实施行日期，避免接口回填造成前视；无在途方案时按近3年已实施除息月份给推测窗口，明确标注以公告为准。"
+  },
+  "notify": {
+    "mode": "A",
+    "mode_desc": "仅状态迁移推送；NEAR 冷却5交易日；周五附全池速览；cron 以 --send 或 WATCH_SEND=1 显式授权，send_enabled 仅作默认总开关",
+    "friday_full_table": true,
+    "send_enabled": false
+  },
+  "low_yield_filter": {
+    "enabled": true,
+    "dv_ttm_min": 2.0,
+    "muted_states": ["NEAR", "TOUCH_STABLE"],
+    "apply_to_etf": false,
+    "note": "当前股息率低于2%的个股，接近/企稳信号不单独推送；放量破位/收复/周线转弱仍推送；ETF豁免；仅作用于通知出口，不影响信号写库、状态机、冷却与历史回测。"
+  },
+  "readiness": {
+    "stock_qfq_min": 4000,
+    "daily_basic_min": 4000,
+    "signal_stock_min": 500,
+    "index_min": 1,
+    "attempts": 30,
+    "interval_sec": 120,
+    "etf_nonblocking": ["510880.SH"],
+    "note": "阈值按2026-11实测单日量级(个股5217/估值5576/信号1580)宽松设定；ETF为独立容错步骤，510880缺失只跳过该标的，不阻塞其余26只。"
+  },
+  "scope": {
+    "enabled_tags": ["dividend", "dividend_etf"],
+    "disabled_tags": ["cash_bond"],
+    "etf_codes": ["510880.SH"]
+  },
+  "discipline": "v1 仅到价观察/破位复核/周线趋势/股息率展示，不产生补仓或卖出建议；红利ETF潜在差价<10%、个股<20%不提示波段，波段优先ETF；support_override 为真实价，仅与最新基准日前复权口径可比，历史回补不参与。",
+  "ranking": {
+    "enabled": true,
+    "div_weight": 0.5,
+    "mv_weight": 0.2,
+    "activity_weight": 0.3,
+    "activity_amp_weight": 0.5,
+    "window_td": 250,
+    "min_periods": 60,
+    "note": "同信号状态内按股息率/总市值/股性活跃度的池内分位加权排序；股性=近250日日均振幅与日均换手分位加权，ETF无换手时仅用振幅；缺失市值/股息按中性0.5。仅用于展示排序，不写库。"
+  },
+  "state_priority": ["BREAK_DOWN", "RECLAIM", "TOUCH_STABLE", "NEAR", "TREND_WEAK", "NONE"]
+}

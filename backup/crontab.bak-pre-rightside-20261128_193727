@@ -1,0 +1,21 @@
+# disabled 2026-11-09: old 03:17 backup; StopCharging idle days it never triggers; rollback: crontab /data/instock/backup/crontab.bak-pre-jiayi
+# 17 3 * * * /data/instock/ops/backup_db.sh >> /data/instock/backup/backup.log 2>&1
+# disabled into night_pipeline: 45 17 * * 1-5 /data/instock/ops/kline_delta.sh >> /data/instock/app/log/kline_delta.cron.log 2>&1
+# disabled into night_pipeline: 35 18 * * 1-5 /data/instock/ops/backup_db_enhanced.sh
+
+# Tushare 盘后正式调度（2026-11-24 启用，回滚见 /data/instock/backup/crontab.bak-pre-tushare-*）
+# [阶段5 2026-11-25 起由下方串行行替代，原单行保留备查] 25 17 * * 1-5 docker exec -e TUSHARE_TOKEN_FILE=/data/InStock/instock/cache/tushare_jobs/tushare_token.txt -e TS_JOB_WORKDIR=/data/InStock/instock/cache/tushare_jobs/work InStock python3 /data/InStock/instock/cache/tushare_jobs/run_daily.py >> /data/instock/app/cache/tushare_jobs/cron.log 2>&1
+# [阶段5] 主链路 run_daily 成功(退出0)后再执行信号+共振 run_signal_daily；日志分写 cron.log / signal_cron.log
+# 回滚：crontab /data/instock/backup/crontab.bak-pre-signal-20261125
+
+# >>> instock-monitor-run-all >>>
+# InStock 只读盘后健康检查 + 三层共振日报；2026-11-27 迁移自豆包定时任务。
+# ETF 失败为已知独立 WARN；脚本只 SELECT/tail/grep，不补跑、不重启、不写库。
+50 17 * * 1-5 PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin INSTOCK_LOCAL=1 /data/instock/ops/monitor/run_all.sh >> /data/instock/ops/monitor/logs/cron.log 2>&1
+# <<< instock-monitor-run-all <<<
+
+# >>> instock-daily-main >>>
+# InStock 盘后主链：flock 防重入；入口脚本负责 token/workdir/日志和串行依赖。
+25 17 * * 1-5 /data/instock/ops/bin/run_daily_cron.sh
+# <<< instock-daily-main <<<
+
